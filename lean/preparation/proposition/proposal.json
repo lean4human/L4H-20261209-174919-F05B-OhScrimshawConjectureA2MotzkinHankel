@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in $\\mathbb{Z}[q]$, with $q$ an indeterminate.",
+      "id": "coefficient-ring",
+      "lean_fragment": "OhScrimshawA2.hankelTwoShifted (X : ℤ[X]) n = X ^ c * OhScrimshawA2.fPrinted (X : ℤ[X]) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define Cigler's $q$-Motzkin polynomials by the recursion\n\n$$\n\\widetilde{M}^{\\dagger}_{0}(q)=1,\\qquad\n\\widetilde{M}^{\\dagger}_{n+1}(q)\n=\\widetilde{M}^{\\dagger}_{n}(q)+\n\\sum_{k=0}^{n-1}q^{k+1}\\widetilde{M}^{\\dagger}_{k}(q)\n\\widetilde{M}^{\\dagger}_{n-k-1}(q)\n\\quad(n\\ge 0).\n$$\n\nwith the sum empty when $n=0$.",
+      "id": "cigler-recurrence",
+      "lean_fragment": "def OhScrimshawA2.qMotzkin {R : Type*} [CommRing R] (q : R) : ℕ → R\n  | 0 => 1\n  | n + 1 => OhScrimshawA2.qMotzkin q n +\n      ∑ k : Fin n, q ^ (k.val + 1) * OhScrimshawA2.qMotzkin q k.val *\n        OhScrimshawA2.qMotzkin q (n - k.val - 1)\ndecreasing_by all_goals omega",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $f_n(q)$ be the factor printed in Conjecture A.2.\n\n$$\nf_n(q)=\n\\begin{cases}\n\\displaystyle\\sum_{\\substack{1\\le k\\le n\\\\k\\not\\equiv 1\\pmod 3}}q^k,\n   & n\\equiv 0\\pmod 3,\\\\[5pt]\n(q+1)\\displaystyle\\sum_{k=0}^{\\lfloor n/3\\rfloor}q^{3k},\n   & n\\not\\equiv 0\\pmod 3.\n\\end{cases}\n$$",
+      "id": "printed-factor-divisible-size",
+      "lean_fragment": "if n % 3 = 0 then ∑ k ∈ (Finset.Icc 1 n).filter (fun k => k % 3 ≠ 1), q ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nf_n(q)=\n\\begin{cases}\n\\displaystyle\\sum_{\\substack{1\\le k\\le n\\\\k\\not\\equiv 1\\pmod 3}}q^k,\n   & n\\equiv 0\\pmod 3,\\\\[5pt]\n(q+1)\\displaystyle\\sum_{k=0}^{\\lfloor n/3\\rfloor}q^{3k},\n   & n\\not\\equiv 0\\pmod 3.\n\\end{cases}\n$$",
+      "id": "printed-factor-other-sizes",
+      "lean_fragment": "else (q + 1) * ∑ k ∈ Finset.range (n / 3 + 1), q ^ (3 * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\det\\!\\bigl[\\widetilde{M}^{\\dagger}_{i+j+2}(q)\\bigr]_{0\\le i,j<n}\n=q^{c_n}f_n(q).\n$$",
+      "id": "shift-two-determinant",
+      "lean_fragment": "Matrix.det (Matrix.of fun i j : Fin n => OhScrimshawA2.qMotzkin q (i.val + j.val + 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every integer $n\\ge 1$ admit a nonnegative integer $c_n$ such that the following polynomial identity holds?\n\n$$\n\\det\\!\\bigl[\\widetilde{M}^{\\dagger}_{i+j+2}(q)\\bigr]_{0\\le i,j<n}\n=q^{c_n}f_n(q).\n$$",
+      "id": "quantified-polynomial-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∃ c : ℕ,\n    OhScrimshawA2.hankelTwoShifted (X : ℤ[X]) n = X ^ c * OhScrimshawA2.fPrinted (X : ℤ[X]) n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a5c9e64ac96c2f0f881f6690f4f4151ac159efa",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the polynomial identity for every positive matrix size, including both residue branches of the factor as printed. The fixed disproof gives unequal values at size three and q equal to one.",
+      "credit": "Se-Jin Oh and Travis Scrimshaw posed Conjecture A.2 in 2018 and credited Johann Cigler for the recurrence. TrureTuring supplied the pinned Lean refutation of the printed identity.",
+      "motivation": "The proposed factorization would describe every shift-two Hankel determinant built from Cigler’s q-Motzkin sequence as a size-dependent monomial times an explicit polynomial.",
+      "statement": "Define Cigler's $q$-Motzkin polynomials by the recursion\n\n$$\n\\widetilde{M}^{\\dagger}_{0}(q)=1,\\qquad\n\\widetilde{M}^{\\dagger}_{n+1}(q)\n=\\widetilde{M}^{\\dagger}_{n}(q)+\n\\sum_{k=0}^{n-1}q^{k+1}\\widetilde{M}^{\\dagger}_{k}(q)\n\\widetilde{M}^{\\dagger}_{n-k-1}(q)\n\\quad(n\\ge 0).\n$$\n\nwith the sum empty when $n=0$. For each $n\\ge 1$, let $f_n(q)$ be the factor printed in Conjecture A.2.\n\n$$\nf_n(q)=\n\\begin{cases}\n\\displaystyle\\sum_{\\substack{1\\le k\\le n\\\\k\\not\\equiv 1\\pmod 3}}q^k,\n   & n\\equiv 0\\pmod 3,\\\\[5pt]\n(q+1)\\displaystyle\\sum_{k=0}^{\\lfloor n/3\\rfloor}q^{3k},\n   & n\\not\\equiv 0\\pmod 3.\n\\end{cases}\n$$\n\nDoes every integer $n\\ge 1$ admit a nonnegative integer $c_n$ such that the following polynomial identity holds?\n\n$$\n\\det\\!\\bigl[\\widetilde{M}^{\\dagger}_{i+j+2}(q)\\bigr]_{0\\le i,j<n}\n=q^{c_n}f_n(q).\n$$",
+      "title": "Oh–Scrimshaw Conjecture A.2 on shift-two q-Motzkin Hankel determinants (printed version)"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留所有正阶数上的多项式恒等式及印刷版因子的两个分支。固定声明在三阶、q 取一时给出两侧不同的值，从而否证该命题。",
+      "credit": "Se-Jin Oh 与 Travis Scrimshaw 于 2018 年提出猜想 A.2，在附录中将数列的递推归功于 Johann Cigler。印刷版等式的固定 Lean 否证由 TrureTuring 提供。",
+      "motivation": "猜想试图将 Cigler 的 q-Motzkin 数列所构成的每个移位二 Hankel 行列式写成一个指数随阶数变化的单项式与一个显式多项式的乘积。",
+      "statement": "按下列递推定义 Cigler 的 $q$-Motzkin 多项式。\n\n$$\n\\widetilde{M}^{\\dagger}_{0}(q)=1,\\qquad\n\\widetilde{M}^{\\dagger}_{n+1}(q)\n=\\widetilde{M}^{\\dagger}_{n}(q)+\n\\sum_{k=0}^{n-1}q^{k+1}\\widetilde{M}^{\\dagger}_{k}(q)\n\\widetilde{M}^{\\dagger}_{n-k-1}(q)\n\\quad(n\\ge 0).\n$$\n\n其中 $n=0$ 时的和为空和。对每个 $n\\ge 1$，取猜想 A.2 中印出的因子 $f_n(q)$。\n\n$$\nf_n(q)=\n\\begin{cases}\n\\displaystyle\\sum_{\\substack{1\\le k\\le n\\\\k\\not\\equiv 1\\pmod 3}}q^k,\n   & n\\equiv 0\\pmod 3,\\\\[5pt]\n(q+1)\\displaystyle\\sum_{k=0}^{\\lfloor n/3\\rfloor}q^{3k},\n   & n\\not\\equiv 0\\pmod 3.\n\\end{cases}\n$$\n\n对每个整数 $n\\ge 1$，是否都存在非负整数 $c_n$，使下列多项式恒等式成立？\n\n$$\n\\det\\!\\bigl[\\widetilde{M}^{\\dagger}_{i+j+2}(q)\\bigr]_{0\\le i,j<n}\n=q^{c_n}f_n(q).\n$$",
+      "title": "Oh–Scrimshaw 猜想 A.2：移位二的 q-Motzkin Hankel 行列式（印刷版）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174919-F05B-OhScrimshawConjectureA2MotzkinHankel",
+  "review_scope": {
+    "boundary_cases": "The recurrence includes its initial value and its empty sum at n = 0. The determinant identity starts at n = 1 and allows exponent zero. The first divisible size is three.",
+    "correspondence": {
+      "conclusion": "For each size n there exists a natural exponent for which the shift-two determinant equals the printed factor multiplied by the corresponding monomial.",
+      "correspondence": "The equality of the two sequences in the paper is equivalent to the equality at each positive size with a witness chosen for that size. Lean states the pointwise form.",
+      "definitions": "The definitions use Fin n for the recurrence sum and matrix indices, a filtered inclusive interval for the first factor branch, and an inclusive upper limit through floor(n/3) for the second branch.",
+      "hypotheses": "The matrix size is a positive integer, exponents are natural numbers and q is the formal indeterminate over ℤ.",
+      "reviewer": "site-review-QggHhhpqk7_TPxyEg0ms1N4VpYrPuddoLL_sc-ecs5w",
+      "scope": "The target covers arXiv:1805.00113v1, Conjecture A.2, using the printed lower bound of one. The three-shifted formula and even-shift positivity are independent conjectures.",
+      "source_statement": "Appendix A, page 62 of arXiv:1805.00113v1, gives Cigler’s recurrence and Conjecture A.2 as an equality of determinant and factor sequences starting at size one."
+    },
+    "dependencies": "The frozen target uses only the listed Mathlib imports. The separate Solution.lean uses the fixed TrureTuring result to establish the negation.",
+    "domains": "All sequence and matrix indices and the exponent are natural numbers. Polynomial.X instantiates the formal parameter in ℤ[X].",
+    "nonvacuity": "The positive sizes one and three are in the domain, and both sides are defined by finite sums, polynomial operations and the determinant.",
+    "preparer": "site-publication-3a5c9e64ac96c2f0f881f6690f4f4151ac159efa",
+    "reviewer": "site-review-QggHhhpqk7_TPxyEg0ms1N4VpYrPuddoLL_sc-ecs5w",
+    "source_sha256": "50ae7e330f180540707a55005e2693b6e263df0d0dc1c5c1a2fabdd99bbb0a90",
+    "target_digest": "05cf7e96ac1c0c7f2e5fdb3ca3bfcff5b728fb125fed59ec84e8f58951179583"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Se-Jin Oh",
+      "Travis Scrimshaw"
+    ],
+    "locator": "Appendix A, “Other q-determinants”, p. 62, Conjecture A.2 and the Cigler recursion in the preceding discussion.",
+    "path": "README.md",
+    "prior_credit": "Oh and Scrimshaw posed Conjecture A.2 using the q-Motzkin sequence they credit to Johann Cigler. The pinned TrureTuring declaration OhScrimshawQMotzkinHankelRefutation.result refutes the full printed conjecture.",
+    "revision": "3a5c9e64ac96c2f0f881f6690f4f4151ac159efa",
+    "sha256": "50ae7e330f180540707a55005e2693b6e263df0d0dc1c5c1a2fabdd99bbb0a90"
+  },
+  "source_digest": "50ae7e330f180540707a55005e2693b6e263df0d0dc1c5c1a2fabdd99bbb0a90",
+  "sources": {
+    "README.md": {
+      "sha256": "50ae7e330f180540707a55005e2693b6e263df0d0dc1c5c1a2fabdd99bbb0a90"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Intervals\nimport Mathlib.Algebra.Polynomial.Eval.Defs\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.Tactic.NormNum\n\nopen scoped BigOperators\nopen Polynomial\n\n/-- Cigler's recursion for the q-Motzkin numbers in Appendix A. -/\ndef OhScrimshawA2.qMotzkin {R : Type*} [CommRing R] (q : R) : ℕ → R\n  | 0 => 1\n  | n + 1 => OhScrimshawA2.qMotzkin q n +\n      ∑ k : Fin n, q ^ (k.val + 1) * OhScrimshawA2.qMotzkin q k.val *\n        OhScrimshawA2.qMotzkin q (n - k.val - 1)\ndecreasing_by all_goals omega\n\n/-- The factor in the printed formula, with lower bound one when three divides n. -/\ndef OhScrimshawA2.fPrinted {R : Type*} [CommRing R] (q : R) (n : ℕ) : R :=\n  if n % 3 = 0 then ∑ k ∈ (Finset.Icc 1 n).filter (fun k => k % 3 ≠ 1), q ^ k\n  else (q + 1) * ∑ k ∈ Finset.range (n / 3 + 1), q ^ (3 * k)\n\n/-- The size-n Hankel determinant with shift two. -/\ndef OhScrimshawA2.hankelTwoShifted {R : Type*} [CommRing R] (q : R) (n : ℕ) : R :=\n  Matrix.det (Matrix.of fun i j : Fin n => OhScrimshawA2.qMotzkin q (i.val + j.val + 2))\n\n/-- Oh and Scrimshaw, arXiv:1805.00113v1, p. 62, Conjecture A.2 as printed. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∃ c : ℕ,\n    OhScrimshawA2.hankelTwoShifted (X : ℤ[X]) n = X ^ c * OhScrimshawA2.fPrinted (X : ℤ[X]) n\n",
+    "state": "preparing",
+    "target_digest": "05cf7e96ac1c0c7f2e5fdb3ca3bfcff5b728fb125fed59ec84e8f58951179583"
+  },
+  "target_id": "proposition"
+}
