@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The ring contains the constants zero and one and permits evaluation at q = 1 when checking a polynomial identity.",
+      "clause": "coefficient-ring",
+      "conclusion": "Both sides inhabit the same polynomial ring and are compared by equality of polynomials.",
+      "definitions": "The Lean type ℤ[X] is the univariate polynomial ring over ℤ, where Polynomial.X denotes its indeterminate.",
+      "dependencies": "The target instantiates the Mathlib polynomial and determinant operations with integer coefficients.",
+      "hypotheses": "The source ring is ℤ[q], which supplies the commutative ring structure to the sequence and determinant.",
+      "nonvacuity": "The polynomial ring over ℤ admits the formal indeterminate and supplies all the operations used by both expressions.",
+      "quantifiers": "The variable q is formal in the entire identity, and the only external integer index is the determinant size n.",
+      "scope_and_credit": "The ring specifies the reading of the displayed identity in Oh and Scrimshaw’s Appendix A, page 62.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0, Fin 0 has no summands, and the recurrence for the index one returns the base term.",
+      "clause": "cigler-recurrence",
+      "conclusion": "The recursive Lean definition implements the initial value one and the entire first-return sum in the polynomial ring.",
+      "definitions": "The summand multiplies q to the power k+1 by sequence terms at k and n−k−1, and the recurrence adds the term at n.",
+      "dependencies": "Finite sums and powers use the commutative ring operations. The Lean termination condition uses decreasing natural indices.",
+      "hypotheses": "For k in Fin n the index is strictly below n, so the second recursive index n−k−1 is nonnegative.",
+      "nonvacuity": "The initial value is defined and at each successor all referenced indices precede it, which determines the sequence uniquely.",
+      "quantifiers": "The base value is at index zero. For each n ≥ 0 the next value uses each k from zero through n−1.",
+      "scope_and_credit": "The sequence is credited to Johann Cigler as cited in the paragraph before Conjecture A.2 on page 62.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound is one and the upper bound is n inclusive. At the first applicable size n = 3 the retained indices are two and three.",
+      "clause": "printed-factor-divisible-size",
+      "conclusion": "The value contributed by each retained k in the interval is the monomial q to the power k.",
+      "definitions": "The inclusive interval Icc 1 n represents 1 ≤ k ≤ n, and the filter rejects residue one modulo three.",
+      "dependencies": "The branch uses a finite interval, natural remainders and polynomial addition and exponentiation.",
+      "hypotheses": "The Lean test n % 3 = 0 selects exactly the first branch of the printed factor definition.",
+      "nonvacuity": "Positive multiples of three occur in the target domain, beginning at three, so this branch has admissible instances.",
+      "quantifiers": "This branch applies to every positive size n divisible by three, and its filtered sum enumerates the eligible k.",
+      "scope_and_credit": "The displayed first branch of Conjecture A.2 on page 62 sets the lower bound to one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 or n = 2 the sum has its single k = 0 term, whose contribution is one.",
+      "clause": "printed-factor-other-sizes",
+      "conclusion": "The entire sum of powers q^(3k) is multiplied by the polynomial q+1.",
+      "definitions": "Natural division by three gives floor(n/3), and range with one added to this quotient includes the upper endpoint.",
+      "dependencies": "The branch uses natural division and range, with the outer multiplication performed in the coefficient ring instance.",
+      "hypotheses": "The else branch of the divisibility test implements the two remaining residues with the same factor formula.",
+      "nonvacuity": "The domain contains sizes in each of the two residues, and the summation range always contains k = 0.",
+      "quantifiers": "The second branch applies to all positive sizes with residue one or two, with k from zero through floor(n/3).",
+      "scope_and_credit": "The common formula for both nonzero residues is the second branch printed in Conjecture A.2 on page 62.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the index pair is (0,0) and the determinant is the single entry at sequence index two.",
+      "clause": "shift-two-determinant",
+      "conclusion": "The left side is the size-n determinant shifted by two with both rows and columns zero indexed.",
+      "definitions": "Matrix.of builds the square Hankel matrix from the sequence term at index i+j+2, and Matrix.det takes its determinant.",
+      "dependencies": "The matrix uses the recursive Cigler sequence and Mathlib’s determinant over the commutative polynomial ring.",
+      "hypotheses": "The frozen proposition uses positive size n, and each matrix entry is well defined by the natural-index recurrence.",
+      "nonvacuity": "Every positive n gives a finite square matrix. The smallest admitted matrix contains one row and one column.",
+      "quantifiers": "The two indices independently run through the same n values from zero through n−1 at each fixed size n.",
+      "scope_and_credit": "The shift and the index range are from the displayed equality of Conjecture A.2 on page 62.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size zero is excluded as in the displayed sequence starting at n = 1, and exponent zero is allowed.",
+      "clause": "quantified-polynomial-identity",
+      "conclusion": "The proposition asserts the positive equality of the two polynomial expressions for the witness at each admitted size.",
+      "definitions": "The source term q to the power c_n is the monomial X ^ c, multiplied by the size-dependent printed factor.",
+      "dependencies": "The equality uses only the defined Hankel determinant, the printed factor and operations in the polynomial ring over ℤ.",
+      "hypotheses": "The size starts at one, the exponent may be zero, and the identity is taken with q an indeterminate.",
+      "nonvacuity": "There are admissible sizes, including one and three, and the identity has mathematical content for each size.",
+      "quantifiers": "For every natural size n with 1 ≤ n there must exist a natural exponent c. That exponent may depend on n.",
+      "scope_and_credit": "Oh and Scrimshaw posed the equality as Conjecture A.2. The fixed TrureTuring result supplies a disproof of that proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2b059e1c9bb750abd27f3ef2dbf7004324e486099ab754d6c949cc6b4fc3bb5a",
+  "repository": "lean4human/L4H-20261209-174919-F05B-OhScrimshawConjectureA2MotzkinHankel",
+  "reviewer_operation": "site-review-QggHhhpqk7_TPxyEg0ms1N4VpYrPuddoLL_sc-ecs5w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Appendix A, page 62 supplies the Cigler base case and complete recurrence, the two branches of the printed factor, the shift-two matrix with its full index range, and the size and exponent quantifiers. The frozen README and Target.lean give all of these clauses over the integer polynomial ring. The neighboring conjectures are independent statements.",
+  "source_digest": "50ae7e330f180540707a55005e2693b6e263df0d0dc1c5c1a2fabdd99bbb0a90",
+  "target_id": "proposition"
+}
