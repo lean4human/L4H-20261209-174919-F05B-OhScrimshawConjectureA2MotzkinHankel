@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-174919-F05B-OhScrimshawConjectureA2MotzkinHankel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define Cigler's $q$-Motzkin polynomials by the recursion\n\n$$\n\\widetilde{M}^{\\dagger}_{0}(q)=1,\\qquad\n\\widetilde{M}^{\\dagger}_{n+1}(q)\n=\\widetilde{M}^{\\dagger}_{n}(q)+\n\\sum_{k=0}^{n-1}q^{k+1}\\widetilde{M}^{\\dagger}_{k}(q)\n\\widetilde{M}^{\\dagger}_{n-k-1}(q)\n\\quad(n\\ge 0).\n$$\n\nwith the sum empty when $n=0$. For each $n\\ge 1$, let $f_n(q)$ be the factor printed in Conjecture A.2.\n\n$$\nf_n(q)=\n\\begin{cases}\n\\displaystyle\\sum_{\\substack{1\\le k\\le n\\\\k\\not\\equiv 1\\pmod 3}}q^k,\n   & n\\equiv 0\\pmod 3,\\\\[5pt]\n(q+1)\\displaystyle\\sum_{k=0}^{\\lfloor n/3\\rfloor}q^{3k},\n   & n\\not\\equiv 0\\pmod 3.\n\\end{cases}\n$$\n\nDoes every integer $n\\ge 1$ admit a nonnegative integer $c_n$ such that the following polynomial identity holds?\n\n$$\n\\det\\!\\bigl[\\widetilde{M}^{\\dagger}_{i+j+2}(q)\\bigr]_{0\\le i,j<n}\n=q^{c_n}f_n(q).\n$$",
+          "title": "Oh–Scrimshaw Conjecture A.2 on shift-two q-Motzkin Hankel determinants (printed version)",
+          "value": "The factorization would describe each shift-two Hankel determinant of Cigler’s q-Motzkin numbers up to a monomial with an exponent depending on the matrix size."
+        },
+        "zh": {
+          "statement": "按下列递推定义 Cigler 的 $q$-Motzkin 多项式。\n\n$$\n\\widetilde{M}^{\\dagger}_{0}(q)=1,\\qquad\n\\widetilde{M}^{\\dagger}_{n+1}(q)\n=\\widetilde{M}^{\\dagger}_{n}(q)+\n\\sum_{k=0}^{n-1}q^{k+1}\\widetilde{M}^{\\dagger}_{k}(q)\n\\widetilde{M}^{\\dagger}_{n-k-1}(q)\n\\quad(n\\ge 0).\n$$\n\n其中 $n=0$ 时的和为空和。对每个 $n\\ge 1$，取猜想 A.2 中印出的因子 $f_n(q)$。\n\n$$\nf_n(q)=\n\\begin{cases}\n\\displaystyle\\sum_{\\substack{1\\le k\\le n\\\\k\\not\\equiv 1\\pmod 3}}q^k,\n   & n\\equiv 0\\pmod 3,\\\\[5pt]\n(q+1)\\displaystyle\\sum_{k=0}^{\\lfloor n/3\\rfloor}q^{3k},\n   & n\\not\\equiv 0\\pmod 3.\n\\end{cases}\n$$\n\n对每个整数 $n\\ge 1$，是否都存在非负整数 $c_n$，使下列多项式恒等式成立？\n\n$$\n\\det\\!\\bigl[\\widetilde{M}^{\\dagger}_{i+j+2}(q)\\bigr]_{0\\le i,j<n}\n=q^{c_n}f_n(q).\n$$",
+          "title": "Oh–Scrimshaw 猜想 A.2：移位二的 q-Motzkin Hankel 行列式（印刷版）",
+          "value": "这个分解试图用一个显式因子和一个指数依赖于矩阵阶数的单项式描述 Cigler 的移位二 q-Motzkin Hankel 行列式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Se-Jin Oh",
+          "Travis Scrimshaw"
+        ],
+        "locator": "Appendix A, “Other q-determinants”, p. 62, Conjecture A.2 and the Cigler recursion in the preceding discussion.",
+        "path": "README.md",
+        "prior_credit": "Oh and Scrimshaw posed Conjecture A.2 using the q-Motzkin sequence they credit to Johann Cigler. The pinned TrureTuring declaration OhScrimshawQMotzkinHankelRefutation.result refutes the full printed conjecture.",
+        "revision": "3a5c9e64ac96c2f0f881f6690f4f4151ac159efa",
+        "sha256": "50ae7e330f180540707a55005e2693b6e263df0d0dc1c5c1a2fabdd99bbb0a90"
+      },
+      "state": "preparing",
+      "target_digest": "05cf7e96ac1c0c7f2e5fdb3ca3bfcff5b728fb125fed59ec84e8f58951179583"
+    }
+  }
 }
