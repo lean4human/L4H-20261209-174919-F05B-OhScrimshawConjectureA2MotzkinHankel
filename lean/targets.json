@@ -24,6 +24,30 @@
           "value": "这个分解试图用一个显式因子和一个指数依赖于矩阵阶数的单项式描述 Cigler 的移位二 q-Motzkin Hankel 行列式。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence includes its initial value and its empty sum at n = 0. The determinant identity starts at n = 1 and allows exponent zero. The first divisible size is three.",
+        "correspondence": {
+          "conclusion": "For each size n there exists a natural exponent for which the shift-two determinant equals the printed factor multiplied by the corresponding monomial.",
+          "correspondence": "The equality of the two sequences in the paper is equivalent to the equality at each positive size with a witness chosen for that size. Lean states the pointwise form.",
+          "definitions": "The definitions use Fin n for the recurrence sum and matrix indices, a filtered inclusive interval for the first factor branch, and an inclusive upper limit through floor(n/3) for the second branch.",
+          "hypotheses": "The matrix size is a positive integer, exponents are natural numbers and q is the formal indeterminate over ℤ.",
+          "reviewer": "site-review-QggHhhpqk7_TPxyEg0ms1N4VpYrPuddoLL_sc-ecs5w",
+          "scope": "The target covers arXiv:1805.00113v1, Conjecture A.2, using the printed lower bound of one. The three-shifted formula and even-shift positivity are independent conjectures.",
+          "source_statement": "Appendix A, page 62 of arXiv:1805.00113v1, gives Cigler’s recurrence and Conjecture A.2 as an equality of determinant and factor sequences starting at size one."
+        },
+        "dependencies": "The frozen target uses only the listed Mathlib imports. The separate Solution.lean uses the fixed TrureTuring result to establish the negation.",
+        "domains": "All sequence and matrix indices and the exponent are natural numbers. Polynomial.X instantiates the formal parameter in ℤ[X].",
+        "evidence": {
+          "audit_sha256": "25dc9ecba73ee5329d1f6ab68f62c43471ec2b8ead2a1d303f241618fc66cd47",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2b059e1c9bb750abd27f3ef2dbf7004324e486099ab754d6c949cc6b4fc3bb5a"
+        },
+        "nonvacuity": "The positive sizes one and three are in the domain, and both sides are defined by finite sums, polynomial operations and the determinant.",
+        "preparer": "site-publication-3a5c9e64ac96c2f0f881f6690f4f4151ac159efa",
+        "reviewer": "site-review-QggHhhpqk7_TPxyEg0ms1N4VpYrPuddoLL_sc-ecs5w",
+        "source_sha256": "50ae7e330f180540707a55005e2693b6e263df0d0dc1c5c1a2fabdd99bbb0a90",
+        "target_digest": "05cf7e96ac1c0c7f2e5fdb3ca3bfcff5b728fb125fed59ec84e8f58951179583"
+      },
       "source": {
         "authors": [
           "Se-Jin Oh",
@@ -35,7 +59,7 @@
         "revision": "3a5c9e64ac96c2f0f881f6690f4f4151ac159efa",
         "sha256": "50ae7e330f180540707a55005e2693b6e263df0d0dc1c5c1a2fabdd99bbb0a90"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "05cf7e96ac1c0c7f2e5fdb3ca3bfcff5b728fb125fed59ec84e8f58951179583"
     }
   }
